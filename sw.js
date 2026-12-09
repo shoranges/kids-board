@@ -1,5 +1,5 @@
 /* 서연·서우 보드 — 오프라인에서도 열리도록 화면을 저장해 둡니다 */
-var CACHE = 'kids-board-v10';
+var CACHE = 'kids-board-v11';
 var ASSETS = [
   './', './index.html', './meals.json', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './seoyeon.html', './seowoo.html', './manifest-seoyeon.json', './manifest-seowoo.json',
@@ -8,7 +8,7 @@ var ASSETS = [
   './hanja/manifest-seoyeon.json', './hanja/manifest-seowoo.json',
   './hanja/data-a.js', './hanja/data-b.js', './hanja/data-c.js', './hanja/data-d.js', './hanja/app.js',
   './hanja/icon-192.png', './hanja/icon-512.png', './hanja/apple-touch-icon.png',
-  './math/', './math/index.html', './math/vis.js', './math/data.js', './math/app.js'
+  './math/', './math/index.html', './math/vis.js', './math/data.js', './math/motion.js', './math/app.js'
 ];
 
 self.addEventListener('install', function (e) {
