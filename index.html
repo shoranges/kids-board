@@ -476,6 +476,14 @@
   .hanja-link .tx span{font-size:calc(11px*var(--fsz));font-weight:700;color:#A9714F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hanja-link .go{margin-left:auto;font-size:calc(15px*var(--fsz));font-weight:900;color:#C2603F;flex:0 0 auto}
 
+  /* 수학 개념 카드 바로가기 */
+  a.tab.math-tab{color:#2F6389;background:linear-gradient(180deg,#F5FAFF,#E3EFFB);border:1px solid #C6DDF2;font-weight:900}
+  .math-link{background:linear-gradient(100deg,#F3F9FF,#E4F0FB 70%,#DCEBF9);border-color:#C6DDF2}
+  .math-link .ic{color:#2F6389;background:#F1F8FF;border-color:#C6DDF2;font-family:inherit;font-weight:900}
+  .math-link .tx b{color:#2F6389}
+  .math-link .tx span{color:#5B85A8}
+  .math-link .go{color:#2F6389}
+
   /* 태블릿별 전용 한자 화면 바로가기 */
   .hanja-kids{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 0;font-size:calc(11.5px*var(--fsz));font-weight:800;color:var(--muted)}
   .hanja-kids .hk{text-decoration:none;border-radius:999px;padding:5px 11px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);font-weight:900}
@@ -669,6 +677,7 @@
     <button class="tab" data-view="homework" role="tab" title="숙제·준비물">숙제</button>
     <button class="tab" data-view="edit" role="tab">편집</button>
     <a class="tab hanja-tab" href="./hanja/" title="매일 한자 학습"><span class="hanja">漢</span>&nbsp;한자</a>
+    <a class="tab math-tab" href="./math/" title="수학 개념 카드">∑&nbsp;수학</a>
   </nav>
 
   <div class="edit-bar" id="editBar" hidden>편집 중 · 회색 ✎ 항목을 누르면 고칠 수 있고, <b>＋</b>로 추가할 수 있어요</div>
@@ -711,6 +720,17 @@
           <span>태블릿별 전용</span>
           <a class="hk seoyeon" href="./hanja/seoyeon.html">서연 한자</a>
           <a class="hk seowoo" href="./hanja/seowoo.html">서우 한자</a>
+        </div>
+
+        <a class="hanja-link math-link" href="./math/">
+          <span class="ic" aria-hidden="true">∑</span>
+          <span class="tx"><b>수학 개념 카드</b><span>옆으로 넘기며 배우는 개념 노트 · 마지막 문제 맞히면 ⭐</span></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <div class="hanja-kids">
+          <span>아이별</span>
+          <a class="hk seoyeon" href="./math/?kid=seoyeon">서연 수학 (5학년)</a>
+          <a class="hk seowoo" href="./math/?kid=seowoo">서우 수학 (2학년)</a>
         </div>
 
         <div class="hb-kids" id="studyCards"></div>

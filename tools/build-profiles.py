@@ -110,6 +110,12 @@ def build_board(src: str, child: dict) -> str:
         f"<b>{name} 한자</b><span>{name} 전용 · 오늘의 한자 3자 · 따라쓰기 · 문장 만들기</span>")
     sub('<a class="tab hanja-tab" href="./hanja/"',
         f'<a class="tab hanja-tab" href="./hanja/{cid}.html"')
+    # 수학 개념 카드도 그 아이 전용(?kid=)으로.
+    sub('<a class="tab math-tab" href="./math/"',
+        f'<a class="tab math-tab" href="./math/?kid={cid}"')
+    sub('<a class="hanja-link math-link" href="./math/">',
+        f'<a class="hanja-link math-link" href="./math/?kid={cid}">')
+    sub("<b>수학 개념 카드</b>", f"<b>{name} 수학 개념 카드</b>")
     return out
 
 

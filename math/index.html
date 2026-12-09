@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수학 개념 카드 · 서연·서우</title>
+<meta name="description" content="옆으로 넘겨 보는 수학 개념 카드 — 서우 2학년(곱셈·덧셈·뺄셈·나눗셈·시계·길이), 서연 5학년(약분과 통분·약수와 배수·분수의 덧셈·소수의 곱셈·넓이·평균)">
+<meta name="theme-color" content="#FFF8F2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="수학 개념">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#FFF8F2; --ink:#3A302A; --soft:#8C7F74; --muted:#A2968A; --line:#F0E2D4;
+    --accent:#EF8A62; --accent-deep:#C2603F; --shadow:0 2px 14px rgba(170,120,85,.10);
+    --kid:#EF8A62; --kid-soft:#FFE7DB; --kid-deep:#B4562F;
+  }
+  html[data-kid="seowoo"]{--kid:#5B9BD5;--kid-soft:#E4F0FB;--kid-deep:#2F6389}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 55% at 50% 0%,#FFF0E2 0%,rgba(255,240,226,0) 65%),var(--bg);
+    color:var(--ink);min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  button{font:inherit;color:inherit}
+  .app{max-width:1180px;margin:0 auto;padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+
+  /* 머리 */
+  .top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 10px}
+  .back,.btn{flex:0 0 auto;text-decoration:none;color:var(--soft);font-size:15px;font-weight:800;cursor:pointer;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;box-shadow:var(--shadow)}
+  .mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;flex:0 0 auto;
+    background:linear-gradient(145deg,#FFB48F,#EF8A62);box-shadow:0 4px 12px rgba(239,138,98,.25)}
+  .brand{min-width:0}
+  .brand h1{margin:0;font-size:20px;font-weight:900;letter-spacing:-.4px;white-space:nowrap}
+  .brand p{margin:1px 0 0;font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .who{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  .who button{border:0;background:none;border-radius:999px;padding:8px 16px;font-size:15px;font-weight:900;color:var(--muted);cursor:pointer}
+  .who button.on{background:var(--kid);color:#fff}
+  .who .lockname{padding:7px 14px;font-weight:900;color:var(--kid-deep);font-size:15px}
+  .stars{font-weight:900;font-size:15px;background:#FFF5D9;border:1px solid #F3DFA4;color:#8A6410;border-radius:999px;padding:8px 13px}
+
+  @media (max-width:600px){
+    .top{flex-wrap:wrap;gap:8px}
+    .brand p{display:none}
+    .brand h1{font-size:18px}
+    .mark{width:38px;height:38px;font-size:19px}
+    .top-right{width:100%;justify-content:space-between}
+    .who button{padding:7px 14px}
+  }
+  .who .lockname,.who button{white-space:nowrap}
+
+  /* 목록 */
+  .list-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);margin:4px 0 14px}
+  .list-head b{display:block;font-size:19px;letter-spacing:-.4px}
+  .list-head span{font-size:13.5px;color:var(--soft);font-weight:700}
+  .list-head .prog{flex:1 1 140px;height:12px;border-radius:99px;background:#F3EAE1;overflow:hidden;min-width:120px}
+  .list-head .prog i{display:block;height:100%;background:var(--kid);border-radius:99px;transition:width .4s}
+  .list-head .cnt{font-weight:900;color:var(--kid-deep);font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .tile{position:relative;text-align:left;cursor:pointer;border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;background:#fff;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;min-height:170px;overflow:hidden;transition:transform .12s}
+  .tile::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:var(--c)}
+  .tile:active{transform:scale(.985)}
+  .t-em{font-size:40px;line-height:1.1}
+  .t-unit{font-size:13px;font-weight:900;color:var(--c);letter-spacing:-.2px}
+  .t-title{font-size:19px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
+  .t-meta{margin-top:auto;font-size:13px;font-weight:800;color:var(--muted)}
+  .tile.done{background:linear-gradient(180deg,#fff,#F6FBF7)}
+  .tile.done .t-meta{color:#3F8F66}
+  .tile.next{outline:3px solid var(--kid);outline-offset:-3px}
+  .tile.next .t-meta{color:var(--kid-deep)}
+  .note{margin:16px 2px 0;font-size:13px;color:var(--muted);font-weight:700;line-height:1.6}
+
+  /* 읽기 화면 */
+  #reader{display:none}
+  body.reading #reader{display:block}
+  body.reading #listView{display:none}
+  .rd-head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+  .rd-head h2{margin:0;font-size:18px;font-weight:900;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage{--cw:min(94vw, calc((100vh - 190px) * .8), 600px);--cw:min(94vw, calc((100dvh - 190px) * .8), 600px);
+    position:relative;width:var(--cw);margin:0 auto}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    border-radius:26px;overscroll-behavior-x:contain}
+  .track::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;padding:2px}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+    background:#fff;box-shadow:0 4px 16px rgba(120,80,50,.15);font-size:24px;font-weight:900;cursor:pointer;color:var(--ink);z-index:2}
+  .nav:disabled{opacity:.25;cursor:default}
+  #prev{left:-70px} #next{right:-70px}
+  @media (max-width:760px){ #prev{left:4px} #next{right:4px} .nav{width:42px;height:42px;font-size:19px;opacity:.85} }
+  .dots{display:flex;justify-content:center;gap:7px;margin:12px 0 0}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#E3D5C8;cursor:pointer;transition:.2s}
+  .dots i.on{background:var(--kid);width:24px;border-radius:9px}
+
+  /* 카드 (인스타그램 4:5) */
+  .card{container-type:inline-size;aspect-ratio:4/5;width:100%;border-radius:24px;background:#FFFDF9;border:1px solid #EEDFD1;
+    box-shadow:0 6px 22px rgba(150,105,70,.13);display:flex;flex-direction:column;padding:4.5cqw 5.5cqw 5cqw;overflow:hidden;position:relative}
+  .card::after{content:"";position:absolute;inset:auto 0 0 0;height:1.6cqw;background:var(--c)}
+  .c-top{display:flex;align-items:center;gap:2.4cqw;font-size:3.3cqw;font-weight:800;color:var(--soft)}
+  .ava{width:8.6cqw;height:8.6cqw;border-radius:50%;display:grid;place-items:center;font-size:4.6cqw;background:#fff;
+    border:.6cqw solid var(--c);flex:0 0 auto}
+  .handle{display:flex;flex-direction:column;line-height:1.25;color:var(--ink);font-weight:900}
+  .handle small{font-size:2.8cqw;color:var(--muted);font-weight:800}
+  .pg{margin-left:auto;background:rgba(58,48,42,.07);border-radius:99px;padding:.8cqw 2.4cqw;font-size:3cqw}
+  .card h3{margin:4.2cqw 0 0;font-size:6.4cqw;line-height:1.32;font-weight:900;letter-spacing:-.04em;word-break:keep-all}
+  mark{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--c) 38%,transparent) 55%);color:inherit;padding:0 .3em;border-radius:2px}
+  .pic{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:2.5cqw 0}
+  .pic .vis{width:100%;height:100%;max-height:100%;font-family:inherit}
+  .cap{margin:0;font-size:4.5cqw;line-height:1.5;font-weight:700;color:#5A4D44;word-break:keep-all;
+    background:#F8F1EA;border-radius:4cqw;padding:3cqw 4cqw}
+  .cap b{color:var(--ink);font-weight:900}
+  .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.82em;margin:0 .12em;font-weight:900}
+  .fr i{font-style:normal;padding:0 .2em}
+  .fr i:first-child{border-bottom:.09em solid currentColor}
+
+  /* 표지 */
+  .is-cover{background:linear-gradient(160deg,#FFFDF9 0%,color-mix(in srgb,var(--c) 16%,#FFFDF9) 100%)}
+  .cover{flex:1;display:flex;flex-direction:column;justify-content:center;gap:3cqw}
+  .kick{align-self:flex-start;background:var(--c);color:#fff;font-weight:900;font-size:3.8cqw;border-radius:99px;padding:1.4cqw 3.6cqw}
+  .cover h2{margin:0;font-size:10.5cqw;line-height:1.22;font-weight:900;letter-spacing:-.05em;word-break:keep-all}
+  .big-em{font-size:24cqw;line-height:1;align-self:flex-end;margin-top:-2cqw;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.12))}
+  .swipe{font-size:3.8cqw;font-weight:800;color:var(--soft)}
+  .swipe b{display:inline-block;color:var(--c);animation:nudge 1.2s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateX(1.6cqw)}}
+
+  /* 정리 */
+  .sum{list-style:none;margin:5cqw 0 0;padding:0;display:flex;flex-direction:column;gap:3cqw;flex:1;counter-reset:s}
+  .sum li{counter-increment:s;position:relative;background:#fff;border:.4cqw solid #EEDFD1;border-radius:4cqw;padding:3.4cqw 4cqw 3.4cqw 13cqw;
+    font-size:4.8cqw;font-weight:800;line-height:1.45;word-break:keep-all}
+  .sum li::before{content:counter(s);position:absolute;left:3.5cqw;top:50%;transform:translateY(-50%);width:7cqw;height:7cqw;border-radius:50%;
+    background:var(--c);color:#fff;display:grid;place-items:center;font-weight:900;font-size:4cqw}
+  .is-sum .cap{margin-top:3cqw;text-align:center;background:none;color:var(--soft);font-size:3.8cqw}
+
+  /* 문제 */
+  .pic.q{flex:1 1 auto;margin:2cqw 0}
+  .pic.spacer{flex:.4}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}
+  .ch{border:.5cqw solid #E9D9CA;background:#fff;border-radius:4cqw;padding:3.2cqw 2cqw;font-size:5.2cqw;font-weight:900;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:1.6cqw;min-height:15cqw;transition:transform .1s}
+  .ch b{color:var(--c);font-size:4.4cqw}
+  .ch:active{transform:scale(.97)}
+  .ch.right{background:#E3F5EA;border-color:#4FA77A;color:#2E6B4C}
+  .ch.wrong{background:#FDE9E6;border-color:#E0645A;color:#B0453C;opacity:.7;animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-1.5cqw)}75%{transform:translateX(1.5cqw)}}
+  .solved .ch:not(.right){opacity:.45}
+  .fb{min-height:6cqw;margin-top:2.6cqw;font-size:3.8cqw;font-weight:800;color:var(--soft);text-align:center}
+  .fb b{display:block;font-size:4.8cqw;font-weight:900}
+  .fb.ok b{color:#2E6B4C} .fb.no b{color:#B0453C}
+  .fb span{display:block;margin-top:.6cqw}
+  .fb-btns{display:flex;gap:2cqw;justify-content:center;margin-top:2.4cqw;flex-wrap:wrap}
+  .pill{border:.4cqw solid #E2D2C3;background:#fff;border-radius:99px;padding:2cqw 4cqw;font-size:3.8cqw;font-weight:900;cursor:pointer}
+  .pill.main{background:var(--c);border-color:var(--c);color:#fff}
+  .all{font-weight:900;color:var(--c)}
+  .spark{position:fixed;z-index:50;pointer-events:none;font-size:24px;transform:translate(-50%,-50%);animation:fly 1s ease-out forwards}
+  @keyframes fly{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="back" href="../">◀ 보드</a>
+    <span class="mark">∑</span>
+    <div class="brand"><h1>수학 개념 카드</h1><p>옆으로 넘기며 배우는 한 장 한 장 개념 노트</p></div>
+    <div class="top-right"><span class="stars" id="stars">⭐ 0</span><div class="who" id="who"></div></div>
+  </header>
+
+  <section id="listView">
+    <div class="list-head" id="listHead"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">카드는 손가락으로 옆으로 밀거나, 양옆 ‹ › 단추·키보드 화살표로 넘겨요. 기록은 이 기기에만 저장돼요.</p>
+  </section>
+
+  <section id="reader">
+    <div class="rd-head"><button type="button" class="btn" id="backList">◀ 목록</button><h2 id="deckTitle"></h2></div>
+    <div class="stage">
+      <button type="button" class="nav" id="prev" aria-label="이전 카드">‹</button>
+      <div class="track" id="track"></div>
+      <button type="button" class="nav" id="next" aria-label="다음 카드">›</button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+</div>
+<script src="./vis.js"></script>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

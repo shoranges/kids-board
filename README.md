@@ -20,6 +20,11 @@ GitHub Pages로 열리는 정적 페이지이며, 설치형 앱처럼 홈 화면
   - 상단 `漢 한자` 탭이나 홈 보드의 `매일 한자` 카드로 엽니다.
   - **태블릿별 전용 화면**: `hanja/seoyeon.html`(서연 고정) · `hanja/seowoo.html`(서우 고정). 각자 태블릿에서 이 주소를 열어 홈 화면에 추가하면 그 아이 화면만 열리고, 상단 전환 스위치 대신 이름 배지만 보입니다. 공용 화면(`hanja/`)에는 두 전용 화면 바로가기가 있고, 보드 홈 `매일 한자` 카드 아래에도 `서연 한자`·`서우 한자` 링크가 있습니다.
   - `hanja/seoyeon.html`·`seowoo.html`은 `hanja/index.html`에서 `tools/build-profiles.py`로 만들어 냅니다. 화면을 고칠 때는 `hanja/index.html`·`app.js`를 고친 뒤 `python3 tools/build-profiles.py`를 다시 돌려 주세요(전용 페이지에 직접 쓰면 다음 생성 때 덮어써집니다).
+- **수학 개념 카드** (`math/`): 인스타그램 카드뉴스처럼 옆으로 넘겨 보는 4:5 개념 카드. 개념마다 표지 → 그림 설명 5~6장 → 정리 → 마지막 문제 한 장이고, 문제를 맞히면 ⭐와 완료 표시가 남습니다(이 기기 localStorage).
+  - **서우(2학년)**: 곱셈의 뜻 · 받아올림 덧셈(10 만들기) · 받아내림 뺄셈 · 나눗셈 맛보기 · 시계 읽기 · cm와 m
+  - **서연(5학년)**: 약분과 통분 · 약수와 배수 · 분모가 다른 분수의 덧셈 · 소수의 곱셈 · 평행사변형·삼각형·사다리꼴 넓이 · 평균
+  - 상단 `∑ 수학` 탭이나 홈 보드의 `수학 개념 카드`로 엽니다. `math/?kid=seoyeon`·`math/?kid=seowoo`로 열면 그 아이 카드만 보이고, 전용 보드에서는 자동으로 그 아이 주소로 연결됩니다. `&deck=y-frac`처럼 붙이면 해당 개념이 바로 열립니다.
+  - 그림은 모두 코드(SVG)로 그립니다: `math/vis.js`(10칸 판·분수 막대·시계·수직선·막대그래프 등 도우미), 개념을 더하거나 고치려면 `math/data.js`에 카드 묶음을 추가하세요.
 - **편집**: 공부 목록을 아이·요일별로 추가·수정·삭제·기본값 복원. 홈 카드의 `✏️ 목록 수정`을 눌러도 같은 편집기가 열립니다. 시간표 백업(JSON)·불러오기·초기화도 여기서 합니다.
 - **태블릿별 전용 보드**: `seoyeon.html`(서연 고정) · `seowoo.html`(서우 고정). 각자 태블릿에서 이 주소를 열어 홈 화면에 추가하면 그 아이 시간표·공부 체크리스트·급식·`서연 한자`/`서우 한자`만 보이고, 다른 아이 카드·전환 버튼은 나오지 않습니다. 공용 홈 보드 아래에는 `서연 전용 보드`·`서우 전용 보드` 바로가기가 있습니다.
   - 전용 보드는 `index.html`에서 `tools/build-profiles.py`로 만들어 냅니다(`manifest-seoyeon.json`·`manifest-seowoo.json` 포함). 공용 화면을 고친 뒤 `python3 tools/build-profiles.py`를 다시 돌려 주세요.
@@ -38,6 +43,8 @@ GitHub Pages로 열리는 정적 페이지이며, 설치형 앱처럼 홈 화면
 - `hanja/` — 매일 한자 학습 앱 (`index.html`, `app.js`, `data-a.js`·`data-b.js`·`data-c.js` 커리큘럼, `data-d.js` 110자 어원·원리, `manifest.json`)
   - `seoyeon.html`·`manifest-seoyeon.json` — 서연 전용 화면·앱 정보
   - `seowoo.html`·`manifest-seowoo.json` — 서우 전용 화면·앱 정보
+
+- `math/` — 수학 개념 카드 (`index.html`, `vis.js` 그림 도우미, `data.js` 개념 카드, `app.js` 넘기기·문제·별)
 
 - `tools/build-profiles.py` — `index.html`·`hanja/index.html`에서 서연·서우 전용 페이지와 전용 매니페스트를 만드는 스크립트
 - `meals.json` — 함박초 급식표(이번 달 + 다음 달, 중식). 없거나 비어 있으면 화면이 NEIS에서 직접 받아 옵니다.
